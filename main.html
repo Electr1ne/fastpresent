@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastPresent — Профессиональный дизайн презентаций</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #f43f5e;
+            --dark-bg: #0f172a;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--dark-bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 100% 100%, rgba(244, 63, 94, 0.1) 0%, transparent 50%);
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+        .ppt-slide {
+            aspect-ratio: 16 / 9;
+            background: white;
+            color: #1e293b;
+            position: relative;
+            padding: 5%;
+            display: none;
+            overflow: hidden;
+        }
+        .ppt-slide.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .ppt-title {
+            font-weight: 800;
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <nav class="fixed top-0 w-full z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center glass rounded-2xl px-5 py-2.5">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center font-bold text-white">F</div>
+                <span class="text-xl font-extrabold tracking-tighter text-white">Fast<span class="text-blue-500">Present</span></span>
+            </div>
+            <div class="flex gap-3 items-center text-sm font-medium">
+                <a href="#pricing" class="hidden md:block text-slate-300 hover:text-blue-400 transition mr-4">Цены</a>
+                <a href="https://t.me/fastpresent_order" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-500 transition shadow-lg shadow-blue-600/20">Заказать</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 md:pt-32 px-4 max-w-6xl mx-auto">
+        <section class="text-center space-y-6 mb-16 md:mb-24">
+            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-[1.1]">
+                Презентации, которые <br>
+                <span class="bg-gradient-to-r from-blue-400 to-rose-400 bg-clip-text text-transparent">продают за вас</span>
+            </h1>
+            <p class="text-slate-400 text-base md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+                Превращаем идеи в профессиональные слайды за 24 часа. Прямая связь с дизайнером.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#pricing" class="bg-white text-black px-8 py-4 rounded-xl font-bold hover:scale-105 transition shadow-lg">Рассчитать стоимость</a>
+                <a href="https://t.me/fastpresent_order" target="_blank" class="glass px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition flex items-center justify-center gap-2">
+                    Написать в Telegram
+                </a>
+            </div>
+        </section>
+
+        <section id="showcase" class="space-y-10 mb-20">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Портфолио</h2>
+                <p class="text-slate-500 text-sm">Примеры готовых слайдов</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative">
+                <div class="glass p-2 rounded-3xl overflow-hidden shadow-2xl">
+                    <div id="viewer" class="rounded-2xl overflow-hidden">
+                        <div class="ppt-slide active" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white;">
+                            <div class="h-full flex flex-col justify-center items-start p-8 md:p-12">
+                                <div class="bg-yellow-400 text-blue-900 px-3 py-1 text-[10px] md:text-xs font-bold mb-4">СТРАТЕГИЯ 2026</div>
+                                <h3 class="text-2xl md:text-5xl font-black mb-3">Цифровая Трансформация</h3>
+                                <p class="text-xs md:text-xl opacity-90 max-w-lg">Анализ рынка и внедрение ИИ</p>
+                            </div>
+                        </div>
+                        <div class="ppt-slide">
+                            <h3 class="ppt-title text-xl md:text-3xl">Показатели роста</h3>
+                            <div class="grid grid-cols-3 gap-4 mt-6 md:mt-10">
+                                <div class="text-center">
+                                    <div class="text-xl md:text-4xl font-black text-blue-600">+124%</div>
+                                    <p class="text-[8px] md:text-xs text-slate-500 uppercase font-bold">Охват</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-xl md:text-4xl font-black text-blue-600">14.2M</div>
+                                    <p class="text-[8px] md:text-xs text-slate-500 uppercase font-bold">Прибыль</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-xl md:text-4xl font-black text-blue-600">0.4s</div>
+                                    <p class="text-[8px] md:text-xs text-slate-500 uppercase font-bold">Скорость</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 mt-8">
+                    <button onclick="prevSlide()" class="glass p-3 rounded-full hover:bg-white/10 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                    <div class="glass px-6 py-3 rounded-full font-bold flex items-center gap-2 text-sm">
+                        <span id="counter-current" class="text-blue-400">1</span>
+                        <span class="opacity-30">/</span>
+                        <span class="text-slate-400">2</span>
+                    </div>
+                    <button onclick="nextSlide()" class="glass p-3 rounded-full hover:bg-white/10 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-12">
+            <div class="glass rounded-[32px] md:rounded-[48px] p-6 md:p-12 relative overflow-hidden">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div>
+                            <span class="text-blue-400 font-bold uppercase tracking-widest text-xs">Стоимость</span>
+                            <h2 class="text-4xl font-extrabold mt-1">Калькулятор</h2>
+                        </div>
+                        
+                        <div class="space-y-8">
+                            <div class="space-y-4">
+                                <div class="flex justify-between font-bold items-end">
+                                    <span class="text-slate-300">Количество слайдов:</span>
+                                    <span class="text-4xl text-blue-500" id="slide-count">1</span>
+                                </div>
+                                <input type="range" id="slider" min="1" max="50" value="1" class="w-full">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-5 rounded-3xl border border-white/10">
+                                    <p class="text-slate-400 text-[10px] uppercase font-bold mb-1">Итого (RUB)</p>
+                                    <p class="text-3xl font-black" id="price-rub">150</p>
+                                </div>
+                                <div class="bg-white/5 p-5 rounded-3xl border border-white/10">
+                                    <p class="text-slate-400 text-[10px] uppercase font-bold mb-1">Итого (BYN)</p>
+                                    <p class="text-3xl font-black" id="price-byn">5.2</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4 text-xs text-slate-400 font-medium">
+                            <span>🆓 Бесплатные правки</span>
+                            <a href="https://t.me/fastpresent_support_bot" target="_blank" class="text-blue-400 underline hover:text-blue-300">Нужна поддержка?</a>
+                        </div>
+                    </div>
+
+                    <div class="glass p-8 md:p-10 rounded-[32px] border-white/20 bg-slate-900/60 text-center space-y-6">
+                        <div class="space-y-2">
+                            <h3 class="text-2xl font-black text-white">Готовы начать?</h3>
+                            <p class="text-slate-400 text-sm">Напишите нам для быстрого старта!</p>
+                        </div>
+                        <a href="https://t.me/fastpresent_order" target="_blank" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-5 rounded-2xl shadow-xl transition hover:scale-[1.02] flex items-center justify-center gap-3 text-lg">
+                            ОФОРМИТЬ ЗАКАЗ
+                        </a>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Обычно отвечаем в течение 15 минут</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-20 py-10 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-blue-600 text-white rounded flex items-center justify-center font-bold text-xs">F</div>
+                <span class="text-lg font-extrabold text-white">FastPresent</span>
+            </div>
+            <div class="flex gap-6 text-xs font-bold text-slate-500">
+                <a href="https://t.me/fastpresent_support_bot" target="_blank" class="hover:text-blue-400 transition">ПОДДЕРЖКА</a>
+                <a href="https://t.me/fastpresent_order" target="_blank" class="hover:text-blue-400 transition">ЗАКАЗАТЬ</a>
+            </div>
+            <p class="text-slate-600 text-[10px]">© 2026 FastPresent Studio. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.ppt-slide');
+        const counterEl = document.getElementById('counter-current');
+
+        function showSlide(index) {
+            slides.forEach((s, i) => s.classList.toggle('active', i === index));
+            counterEl.innerText = index + 1;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        }
+
+        // Калькулятор с экономной логикой для новичка
+        const slider = document.getElementById('slider');
+        const countDisplay = document.getElementById('slide-count');
+        const rubDisplay = document.getElementById('price-rub');
+        const bynDisplay = document.getElementById('price-byn');
+
+        slider.addEventListener('input', (e) => {
+            const count = parseInt(e.target.value);
+            countDisplay.innerText = count;
+            
+            let rub = 0;
+            const kurs = 29; // Курс для BYN
+
+            if (count <= 5) {
+                // До 5 слайдов - 150 руб
+                rub = 150;
+            } else if (count <= 10) {
+                // От 6 до 10 слайдов - 300 руб
+                rub = 300;
+            } else {
+                // Свыше 10 слайдов - база 300 + 20 руб за каждый новый слайд
+                const extraSlides = count - 10;
+                rub = 300 + (extraSlides * 20);
+            }
+
+            const byn = rub / kurs;
+            rubDisplay.innerText = rub.toLocaleString();
+            bynDisplay.innerText = byn.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        });
+
+        setInterval(nextSlide, 6000);
+    </script>
+</body>
+</html>
